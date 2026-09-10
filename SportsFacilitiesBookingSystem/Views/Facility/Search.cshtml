@@ -1,0 +1,150 @@
+﻿
+@{
+    ViewBag.Title = "Find a Facility";
+}
+
+<div class="facility-search-page">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <h1>Find Your Perfect Facility</h1>
+
+            <p>
+                Search by sport, facility type, location and preferred
+                date and time.
+            </p>
+
+        </div>
+
+        <div class="search-card">
+
+            @using (Html.BeginForm("Search", "Facility", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>Sport</label>
+
+                            @Html.DropDownList(
+                                "sportId",
+                                ViewBag.Sports as SelectList,
+                                "All Sports",
+                                new
+                                {
+                                    @class = "form-control"
+                                })
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>Facility Type</label>
+
+                            <input type="text"
+                                   name="facilityType"
+                                   class="form-control"
+                                   placeholder="e.g. Tennis Court" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>Location</label>
+
+                            <input type="text"
+                                   name="location"
+                                   class="form-control"
+                                   placeholder="Enter location" />
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>Booking Date</label>
+
+                            <input type="date"
+                                   name="bookingDate"
+                                   class="form-control"
+                                   required />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>Start Time</label>
+
+                            <input type="time"
+                                   name="startTime"
+                                   class="form-control"
+                                   required />
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>End Time</label>
+
+                            <input type="time"
+                                   name="endTime"
+                                   class="form-control"
+                                   required />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="search-button-container">
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg">
+
+                        🔍 Search Availability
+
+                    </button>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+

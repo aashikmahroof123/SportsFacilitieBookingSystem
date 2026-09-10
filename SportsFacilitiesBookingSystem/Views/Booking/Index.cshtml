@@ -1,0 +1,125 @@
+﻿@model IEnumerable<SportsFacilitiesBookingSystem.Models.Booking>
+
+@{
+    ViewBag.Title = "My Bookings";
+}
+
+<div class="page-container">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <h1>📅 My Bookings</h1>
+
+            <p>
+                View your facility bookings and booking status.
+            </p>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📅
+                </div>
+
+                <h2>No Bookings Yet</h2>
+
+                <p>
+                    You have not booked a sports facility yet.
+                </p>
+
+                <a href="@Url.Action("Index", "Facility")"
+                   class="btn btn-primary">
+
+                    Find a Facility
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="premium-table-card">
+
+                <table class="premium-table">
+
+                    <thead>
+                        <tr>
+                            <th>Facility</th>
+                            <th>Date</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    @(item.Facility != null
+                                        ? item.Facility.FacilityName
+                                        : "N/A")
+                                </td>
+
+                                <td>
+                                    @(item.BookingDate.HasValue
+                                        ? item.BookingDate.Value.ToString("dd MMM yyyy")
+                                        : "")
+                                </td>
+
+                                <td>
+                                    @(item.StartTime.HasValue
+                                        ? item.StartTime.Value.ToString(@"hh\:mm")
+                                        : "")
+                                </td>
+
+                                <td>
+                                    @(item.EndTime.HasValue
+                                        ? item.EndTime.Value.ToString(@"hh\:mm")
+                                        : "")
+                                </td>
+
+                                <td>
+                                    Rs. @(item.TotalAmount.HasValue
+                                        ? item.TotalAmount.Value.ToString("N2")
+                                        : "0.00")
+                                </td>
+
+                                <td>
+                                    @item.BookingStatus
+                                </td>
+
+                                <td>
+                                    <a href="@Url.Action(
+                                        "Details",
+                                        new { id = item.BookingID })"
+                                       class="btn btn-default btn-sm">
+
+                                        View
+
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

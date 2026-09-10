@@ -1,0 +1,533 @@
+﻿
+@model SportsFacilitiesBookingSystem.Models.Booking
+
+@{
+    ViewBag.Title = "Edit Booking";
+}
+
+<style>
+
+    .edit-booking-page {
+        min-height: 100vh;
+        background: #f5f7fb;
+        padding: 55px 20px 80px;
+    }
+
+    .edit-booking-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .edit-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .edit-heading .brand {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .edit-heading h1 {
+            margin: 0 0 10px;
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .edit-heading p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+    .edit-card {
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+    }
+
+    .facility-summary {
+        padding: 30px 35px;
+        border-bottom: 1px solid #edf0f5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .facility-info {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .facility-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        background: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .facility-details h2 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .facility-details p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .booking-status {
+        padding: 7px 12px;
+        background: #fffbeb;
+        color: #b45309;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .edit-form {
+        padding: 35px;
+    }
+
+    .section-title {
+        margin-bottom: 25px;
+    }
+
+        .section-title h3 {
+            margin: 0 0 6px;
+            font-size: 20px;
+            font-weight: 750;
+        }
+
+        .section-title p {
+            margin: 0;
+            color: #7b8494;
+            font-size: 14px;
+        }
+
+    .form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        height: 50px;
+        border-radius: 10px;
+        border: 1px solid #dce1e8;
+        box-shadow: none;
+        font-size: 15px;
+        padding: 10px 14px;
+    }
+
+        .form-control:focus {
+            border-color: #111827;
+            box-shadow: 0 0 0 3px rgba(17,24,39,0.08);
+        }
+
+    .hours-box {
+        margin-bottom: 28px;
+        padding: 14px 18px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #edf0f4;
+        color: #596273;
+        font-size: 13px;
+    }
+
+        .hours-box strong {
+            color: #202735;
+        }
+
+    .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .validation-summary-errors {
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .edit-footer {
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #edf0f5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .back-link {
+        color: #4b5563;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+        .back-link:hover {
+            color: #111827;
+            text-decoration: none;
+        }
+
+    .save-button {
+        border: none;
+        border-radius: 10px;
+        padding: 14px 28px;
+        min-width: 170px;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 767px) {
+
+        .edit-booking-page {
+            padding: 35px 15px 50px;
+        }
+
+        .edit-heading h1 {
+            font-size: 32px;
+        }
+
+        .facility-summary {
+            display: block;
+            padding: 25px;
+        }
+
+        .facility-info {
+            margin-bottom: 18px;
+        }
+
+        .edit-form {
+            padding: 25px;
+        }
+
+        .edit-footer {
+            display: block;
+        }
+
+        .save-button {
+            width: 100%;
+            margin-top: 15px;
+        }
+    }
+</style>
+
+
+<div class="edit-booking-page">
+
+    <div class="edit-booking-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="edit-heading">
+
+            <span class="brand">
+                SPORTHUB
+            </span>
+
+            <h1>
+                Edit Booking
+            </h1>
+
+            <p>
+                Update your booking date and time.
+            </p>
+
+        </div>
+
+
+        <div class="edit-card">
+
+
+            <!-- FACILITY -->
+
+            <div class="facility-summary">
+
+                <div class="facility-info">
+
+                    <div class="facility-icon">
+                        🏟️
+                    </div>
+
+                    <div class="facility-details">
+
+                        <h2>
+                            @ViewBag.FacilityName
+                        </h2>
+
+                        <p>
+
+                            @if (ViewBag.FacilityType != null)
+                            {
+                                @ViewBag.FacilityType
+                            }
+
+                            @if (ViewBag.Location != null)
+                            {
+                                <span>
+                                    &nbsp; • &nbsp;
+                                    📍 @ViewBag.Location
+                                </span>
+                            }
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <span class="booking-status">
+                    @Model.BookingStatus
+                </span>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="edit-form">
+
+                @using (Html.BeginForm(
+                    "Edit",
+                    "Booking",
+                    FormMethod.Post))
+                {
+
+                    @Html.AntiForgeryToken()
+
+
+                    @Html.ValidationSummary(
+                        true,
+                        "",
+                        new
+                        {
+                            @class = "alert alert-danger"
+                        })
+
+
+                    <!-- Booking ID -->
+
+                    @Html.HiddenFor(
+                        model => model.BookingID)
+
+
+                    <div class="section-title">
+
+                        <h3>
+                            Booking Details
+                        </h3>
+
+                        <p>
+                            Select your new preferred date and time.
+                        </p>
+
+                    </div>
+
+
+                    <!-- OPENING HOURS -->
+
+                    if (ViewBag.OpeningTime != null ||
+                         ViewBag.ClosingTime != null)
+                    {
+
+                        <div class="hours-box">
+
+                            <strong>
+                                Opening hours:
+                            </strong>
+
+
+                            @if (ViewBag.OpeningTime != null)
+                            {
+                                @(((TimeSpan)ViewBag.OpeningTime)
+                                    .ToString(@"hh\:mm"))
+                            }
+
+
+                            <span>
+                                
+                            </span>
+
+
+                            @if (ViewBag.ClosingTime != null)
+                            {
+                                @(((TimeSpan)ViewBag.ClosingTime)
+                                    .ToString(@"hh\:mm"))
+                            }
+
+                        </div>
+
+                    }
+
+
+                    <!-- DATE AND TIME -->
+
+                    <div class="row">
+
+
+                        <!-- DATE -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    model => model.BookingDate,
+                                    "Booking Date")
+
+
+                                @Html.TextBoxFor(
+                                    model => model.BookingDate,
+                                    "{0:yyyy-MM-dd}",
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "date",
+                                        min = DateTime.Today
+                                            .ToString("yyyy-MM-dd"),
+                                        required = "required"
+                                    })
+
+
+                                @Html.ValidationMessageFor(
+                                    model => model.BookingDate,
+                                    "",
+                                    new
+                                    {
+                                        @class = "text-danger"
+                                    })
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- START -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    model => model.StartTime,
+                                    "Start Time")
+
+
+                                @Html.TextBoxFor(
+                                    model => model.StartTime,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "time",
+                                        required = "required"
+                                    })
+
+
+                                @Html.ValidationMessageFor(
+                                    model => model.StartTime,
+                                    "",
+                                    new
+                                    {
+                                        @class = "text-danger"
+                                    })
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- END -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    model => model.EndTime,
+                                    "End Time")
+
+
+                                @Html.TextBoxFor(
+                                    model => model.EndTime,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "time",
+                                        required = "required"
+                                    })
+
+
+                                @Html.ValidationMessageFor(
+                                    model => model.EndTime,
+                                    "",
+                                    new
+                                    {
+                                        @class = "text-danger"
+                                    })
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOOTER -->
+
+                    <div class="edit-footer">
+
+                        <a href="@Url.Action(
+                            "Index",
+                            "Booking")"
+                           class="back-link">
+
+                            ← Back to My Bookings
+
+                        </a>
+
+
+                        <button type="submit"
+                                class="btn btn-primary save-button">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+}
+

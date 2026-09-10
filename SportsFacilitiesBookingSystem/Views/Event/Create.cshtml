@@ -1,0 +1,907 @@
+﻿
+@model SportsFacilitiesBookingSystem.Models.Event
+
+@{
+    ViewBag.Title = "Create Event";
+}
+
+<div class="premium-event-page">
+
+    <div class="premium-event-wrapper">
+
+        <!-- HEADER -->
+        <div class="premium-event-header">
+
+            <div class="premium-event-icon">
+                🏆
+            </div>
+
+            <div>
+                <span class="premium-eyebrow">
+                    SPORTHUB EVENTS
+                </span>
+
+                <h1>Create Sports Event</h1>
+
+                <p>
+                    Create and publish a new tournament, competition,
+                    or sports activity for our members.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- FORM CARD -->
+        <div class="premium-event-card">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(
+                    true,
+                    "",
+                    new { @class = "premium-validation" }
+                )
+
+
+                <!-- EVENT INFORMATION -->
+                <div class="premium-section">
+
+                    <div class="premium-section-title">
+
+                        <span class="section-number">
+                            01
+                        </span>
+
+                        <div>
+                            <h2>Event Information</h2>
+
+                            <p>
+                                Enter the basic details of your event.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="premium-form-group">
+
+                        @Html.LabelFor(
+                            model => model.EventName,
+                            "Event Name"
+                        )
+
+                        @Html.TextBoxFor(
+                            model => model.EventName,
+                            new
+                            {
+                                @class = "premium-input",
+                                placeholder = "e.g. Inter-Club Football Championship",
+                                autocomplete = "off"
+                            }
+                        )
+
+                        @Html.ValidationMessageFor(
+                            model => model.EventName,
+                            "",
+                            new { @class = "premium-error" }
+                        )
+
+                    </div>
+
+
+                    <div class="premium-form-group">
+
+                        @Html.LabelFor(
+                            model => model.Description,
+                            "Event Description"
+                        )
+
+                        @Html.TextAreaFor(
+                            model => model.Description,
+                            new
+                            {
+                                @class = "premium-input premium-textarea",
+                                placeholder = "Write a short description about the event..."
+                            }
+                        )
+
+                        @Html.ValidationMessageFor(
+                            model => model.Description,
+                            "",
+                            new { @class = "premium-error" }
+                        )
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATE AND TIME -->
+                <div class="premium-section">
+
+                    <div class="premium-section-title">
+
+                        <span class="section-number">
+                            02
+                        </span>
+
+                        <div>
+                            <h2>Date & Time</h2>
+
+                            <p>
+                                Set when your event will take place.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="premium-grid premium-grid-three">
+
+                        <div class="premium-form-group">
+
+                            @Html.LabelFor(
+                                model => model.EventDate,
+                                "Event Date"
+                            )
+
+                            @Html.TextBoxFor(
+                                model => model.EventDate,
+                                "{0:yyyy-MM-dd}",
+                                new
+                                {
+                                    @class = "premium-input",
+                                    type = "date"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                model => model.EventDate,
+                                "",
+                                new { @class = "premium-error" }
+                            )
+
+                        </div>
+
+
+                        <div class="premium-form-group">
+
+                            @Html.LabelFor(
+                                model => model.StartTime,
+                                "Start Time"
+                            )
+
+                            @Html.TextBoxFor(
+                                model => model.StartTime,
+                                new
+                                {
+                                    @class = "premium-input",
+                                    type = "time"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                model => model.StartTime,
+                                "",
+                                new { @class = "premium-error" }
+                            )
+
+                        </div>
+
+
+                        <div class="premium-form-group">
+
+                            @Html.LabelFor(
+                                model => model.EndTime,
+                                "End Time"
+                            )
+
+                            @Html.TextBoxFor(
+                                model => model.EndTime,
+                                new
+                                {
+                                    @class = "premium-input",
+                                    type = "time"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                model => model.EndTime,
+                                "",
+                                new { @class = "premium-error" }
+                            )
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOCATION -->
+                <div class="premium-section">
+
+                    <div class="premium-section-title">
+
+                        <span class="section-number">
+                            03
+                        </span>
+
+                        <div>
+                            <h2>Location</h2>
+
+                            <p>
+                                Choose where the event will be held.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="premium-form-group">
+
+                        @Html.LabelFor(
+                            model => model.Location,
+                            "Event Location"
+                        )
+
+                        @Html.TextBoxFor(
+                            model => model.Location,
+                            new
+                            {
+                                @class = "premium-input",
+                                placeholder = "e.g. Main Football Ground"
+                            }
+                        )
+
+                        @Html.ValidationMessageFor(
+                            model => model.Location,
+                            "",
+                            new { @class = "premium-error" }
+                        )
+
+                    </div>
+
+                </div>
+
+
+                <!-- PARTICIPANTS AND PRICE -->
+                <div class="premium-section">
+
+                    <div class="premium-section-title">
+
+                        <span class="section-number">
+                            04
+                        </span>
+
+                        <div>
+                            <h2>Participants & Pricing</h2>
+
+                            <p>
+                                Set the participant limit and registration fee.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="premium-grid premium-grid-two">
+
+                        <div class="premium-form-group">
+
+                            @Html.LabelFor(
+                                model => model.MaximumParticipants,
+                                "Maximum Participants"
+                            )
+
+                            @Html.TextBoxFor(
+                                model => model.MaximumParticipants,
+                                new
+                                {
+                                    @class = "premium-input",
+                                    type = "number",
+                                    min = "1",
+                                    placeholder = "e.g. 50"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                model => model.MaximumParticipants,
+                                "",
+                                new { @class = "premium-error" }
+                            )
+
+                        </div>
+
+
+                        <div class="premium-form-group">
+
+                            @Html.LabelFor(
+                                model => model.RegistrationFee,
+                                "Registration Fee (Rs.)"
+                            )
+
+                            @Html.TextBoxFor(
+                                model => model.RegistrationFee,
+                                new
+                                {
+                                    @class = "premium-input",
+                                    type = "number",
+                                    min = "0",
+                                    step = "0.01",
+                                    placeholder = "e.g. 2500.00"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                model => model.RegistrationFee,
+                                "",
+                                new { @class = "premium-error" }
+                            )
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SPORT AND FACILITY -->
+                <div class="premium-section">
+
+                    <div class="premium-section-title">
+
+                        <span class="section-number">
+                            05
+                        </span>
+
+                        <div>
+                            <h2>Sport & Facility</h2>
+
+                            <p>
+                                Connect the event with a sport and facility.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="premium-grid premium-grid-two">
+
+                        <div class="premium-form-group">
+
+                            @Html.LabelFor(
+                                model => model.SportID,
+                                "Sport"
+                            )
+
+                            @Html.DropDownList(
+                                "SportID",
+                                null,
+                                "-- Select Sport --",
+                                new
+                                {
+                                    @class = "premium-input premium-select"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                model => model.SportID,
+                                "",
+                                new { @class = "premium-error" }
+                            )
+
+                        </div>
+
+
+                        <div class="premium-form-group">
+
+                            @Html.LabelFor(
+                                model => model.FacilityID,
+                                "Facility"
+                            )
+
+                            @Html.DropDownList(
+                                "FacilityID",
+                                null,
+                                "-- Select Facility --",
+                                new
+                                {
+                                    @class = "premium-input premium-select"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                model => model.FacilityID,
+                                "",
+                                new { @class = "premium-error" }
+                            )
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+                <div class="premium-section">
+
+                    <div class="premium-section-title">
+
+                        <span class="section-number">
+                            06
+                        </span>
+
+                        <div>
+                            <h2>Event Status</h2>
+
+                            <p>
+                                Set the current availability of the event.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="premium-form-group">
+
+                        @Html.LabelFor(
+                            model => model.Status,
+                            "Status"
+                        )
+
+                        @Html.DropDownListFor(
+                            model => model.Status,
+                            new SelectList(
+                                new[]
+                                {
+                                    "Upcoming",
+                                    "Open",
+                                    "Closed"
+                                }
+                            ),
+                            "-- Select Status --",
+                            new
+                            {
+                                @class = "premium-input premium-select"
+                            }
+                        )
+
+                        @Html.ValidationMessageFor(
+                            model => model.Status,
+                            "",
+                            new { @class = "premium-error" }
+                        )
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+                <div class="premium-actions">
+
+                    <a href="@Url.Action("Index", "Event")"
+                       class="premium-back-button">
+
+                        ← Back to Events
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="premium-submit-button">
+
+                        <span>🏆</span>
+
+                        Create Event
+
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+            }
+
+        </div>
+
+
+        <!-- FOOTER NOTE -->
+        <div class="premium-event-note">
+
+            <span>✓</span>
+
+            <p>
+                Make sure all event information is correct before publishing.
+            </p>
+
+        </div>
+
+    </div>
+    
+
+</div>
+
+<style>
+
+    /* ==========================================
+       PREMIUM EVENT CREATE PAGE
+       ========================================== */
+
+    .premium-event-page {
+        min-height: 100vh;
+        padding: 55px 15px 80px;
+        background: #f5f7fb;
+    }
+
+
+    .premium-event-wrapper {
+        max-width: 1050px;
+        margin: 0 auto;
+    }
+
+
+    /* HEADER */
+
+    .premium-event-header {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 32px;
+    }
+
+
+    .premium-event-icon {
+        width: 76px;
+        height: 76px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #111827, #374151);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        flex-shrink: 0;
+    }
+
+
+    .premium-eyebrow {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #6b7280;
+        margin-bottom: 7px;
+    }
+
+
+    .premium-event-header h1 {
+        margin: 0 0 8px;
+        font-size: 36px;
+        font-weight: 800;
+        color: #111827;
+    }
+
+
+    .premium-event-header p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 15px;
+    }
+
+
+    /* MAIN CARD */
+
+    .premium-event-card {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 42px;
+        box-shadow: 0 20px 55px rgba(15, 23, 42, .08);
+        border: 1px solid #e8ebf0;
+    }
+
+
+    /* SECTIONS */
+
+    .premium-section {
+        padding: 5px 0 35px;
+        margin-bottom: 35px;
+        border-bottom: 1px solid #edf0f4;
+    }
+
+
+    .premium-section:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+
+    .premium-section-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+
+    .section-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: #f1f3f6;
+        color: #111827;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .5px;
+    }
+
+
+    .premium-section-title h2 {
+        margin: 0 0 5px;
+        font-size: 21px;
+        font-weight: 750;
+        color: #111827;
+    }
+
+
+    .premium-section-title p {
+        margin: 0;
+        font-size: 13px;
+        color: #8a93a3;
+    }
+
+
+    /* GRID */
+
+    .premium-grid {
+        display: grid;
+        gap: 20px;
+    }
+
+
+    .premium-grid-three {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+
+    .premium-grid-two {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* FORM */
+
+    .premium-form-group {
+        margin-bottom: 20px;
+    }
+
+
+    .premium-form-group:last-child {
+        margin-bottom: 0;
+    }
+
+
+    .premium-form-group label {
+        display: block;
+        margin-bottom: 9px;
+        color: #374151;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+
+    .premium-input {
+        width: 100%;
+        height: 50px;
+        padding: 0 15px;
+        border: 1px solid #dfe3e9;
+        border-radius: 12px;
+        background: #fbfcfd;
+        color: #111827;
+        font-size: 14px;
+        outline: none;
+        transition: all .2s ease;
+        box-sizing: border-box;
+    }
+
+
+    .premium-textarea {
+        height: 125px;
+        padding-top: 14px;
+        resize: vertical;
+    }
+
+
+    .premium-input:focus {
+        border-color: #111827;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(17,24,39,.07);
+    }
+
+
+    .premium-input::placeholder {
+        color: #a8afba;
+    }
+
+
+    .premium-select {
+        cursor: pointer;
+    }
+
+
+    .premium-error {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+        color: #dc2626;
+    }
+
+
+    .premium-validation {
+        padding: 15px 18px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        color: #be123c;
+    }
+
+
+    /* BUTTONS */
+
+    .premium-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding-top: 15px;
+    }
+
+
+    .premium-back-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        padding: 0 22px;
+        border-radius: 12px;
+        border: 1px solid #dfe3e9;
+        background: #ffffff;
+        color: #374151;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition: all .2s ease;
+    }
+
+
+    .premium-back-button:hover {
+        background: #f8fafc;
+        color: #111827;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+
+    .premium-submit-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 190px;
+        height: 52px;
+        padding: 0 24px;
+        border: none;
+        border-radius: 13px;
+        background: #111827;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 750;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(17,24,39,.18);
+        transition: all .2s ease;
+    }
+
+
+    .premium-submit-button:hover {
+        background: #000000;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(17,24,39,.22);
+    }
+
+
+    /* FOOTER NOTE */
+
+    .premium-event-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 18px;
+        color: #8a93a3;
+        font-size: 12px;
+    }
+
+
+    .premium-event-note span {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #e9f8ef;
+        color: #198754;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+    }
+
+
+    .premium-event-note p {
+        margin: 0;
+    }
+
+
+    /* RESPONSIVE */
+
+    
+
+        .premium-event-header {
+            align-items: flex-start;
+        }
+
+
+        .premium-event-icon {
+            width: 58px;
+            height: 58px;
+            font-size: 27px;
+            border-radius: 17px;
+        }
+
+
+        .premium-event-header h1 {
+            font-size: 27px;
+        }
+
+
+        .premium-event-card {
+            padding: 25px 20px;
+            border-radius: 18px;
+        }
+
+
+        .premium-grid-three,
+        .premium-grid-two {
+            grid-template-columns: 1fr;
+        }
+
+
+        .premium-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+
+        .premium-back-button,
+        .premium-submit-button {
+            width: 100%;
+        }
+
+    
+
+</style>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+    
+
+}
+

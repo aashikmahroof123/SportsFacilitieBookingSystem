@@ -1,0 +1,95 @@
+﻿
+@model IEnumerable<SportsFacilitiesBookingSystem.Models.Inquiry>
+
+@{
+    ViewBag.Title = "Inquiries";
+}
+
+<div class="page-container">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <h1>📩 Customer Inquiries</h1>
+
+            <p>
+                Manage questions and messages received from visitors
+                and members.
+            </p>
+
+        </div>
+
+        <div class="premium-table-card">
+
+            <table class="premium-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    @item.Name
+                                </strong>
+                            </td>
+
+                            <td>
+                                @item.Email
+                            </td>
+
+                            <td>
+                                @item.Subject
+                            </td>
+
+                            <td>
+                                @item.InquiryDate
+                            </td>
+
+                            <td>
+                                @item.Status
+                            </td>
+
+                            <td>
+
+                                <a href="@Url.Action(
+                                    "Details",
+                                    new { id = item.InquiryID })"
+                                   class="btn btn-default btn-sm">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+

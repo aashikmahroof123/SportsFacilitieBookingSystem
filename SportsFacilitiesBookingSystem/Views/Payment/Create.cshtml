@@ -1,0 +1,392 @@
+﻿@{
+    ViewBag.Title = "Secure Payment";
+}
+
+<style>
+
+    .payment-page {
+        min-height: 100vh;
+        background: #f5f7fb;
+        padding: 55px 20px 80px;
+    }
+
+    .payment-container {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .payment-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .payment-heading .brand {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .payment-heading h1 {
+            font-size: 40px;
+            font-weight: 800;
+            margin: 0 0 10px;
+        }
+
+        .payment-heading p {
+            color: #6b7280;
+            margin: 0;
+            font-size: 15px;
+        }
+
+    .payment-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .payment-summary {
+        padding: 30px 35px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .summary-label {
+        color: #6b7280;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 7px;
+    }
+
+    .facility-name {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .booking-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        color: #596273;
+        font-size: 14px;
+    }
+
+    .amount-box {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #edf0f5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .amount-label {
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .amount-value {
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .payment-form {
+        padding: 35px;
+    }
+
+    .form-title {
+        font-size: 20px;
+        font-weight: 750;
+        margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+        color: #7b8494;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        font-weight: 650;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        height: 50px;
+        border-radius: 10px;
+        border: 1px solid #dce1e8;
+        box-shadow: none;
+        font-size: 15px;
+    }
+
+        .form-control:focus {
+            border-color: #111827;
+            box-shadow: 0 0 0 3px rgba(17,24,39,0.08);
+        }
+
+    .payment-footer {
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #edf0f5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .back-link {
+        color: #4b5563;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+        .back-link:hover {
+            color: #111827;
+            text-decoration: none;
+        }
+
+    .pay-button {
+        border: none;
+        border-radius: 10px;
+        padding: 14px 28px;
+        font-size: 15px;
+        font-weight: 700;
+        min-width: 210px;
+    }
+
+    .validation-summary-errors {
+        margin-bottom: 25px;
+        border-radius: 10px;
+    }
+
+    .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 767px) {
+
+        .payment-page {
+            padding: 35px 15px 50px;
+        }
+
+        .payment-heading h1 {
+            font-size: 32px;
+        }
+
+        .payment-summary,
+        .payment-form {
+            padding: 25px;
+        }
+
+        .amount-box {
+            display: block;
+        }
+
+        .amount-value {
+            margin-top: 5px;
+        }
+
+        .payment-footer {
+            display: block;
+        }
+
+        .pay-button {
+            width: 100%;
+            margin-top: 15px;
+        }
+    }
+</style>
+
+
+<div class="payment-page">
+
+    <div class="payment-container">
+
+        <div class="payment-heading">
+
+            <span class="brand">
+                SPORTHUB
+            </span>
+
+            <h1>
+                Complete Payment
+            </h1>
+
+            <p>
+                Confirm your booking by selecting a payment method.
+            </p>
+
+        </div>
+
+
+        <div class="payment-card">
+
+
+            <!-- BOOKING SUMMARY -->
+
+            <div class="payment-summary">
+
+                <div class="summary-label">
+                    Booking Summary
+                </div>
+
+                <div class="facility-name">
+                    @ViewBag.FacilityName
+                </div>
+
+
+                <div class="booking-info">
+
+                    <span>
+                        📅
+                        @if (ViewBag.BookingDate != null)
+                        {
+                            @Convert.ToDateTime(
+                                ViewBag.BookingDate
+                            ).ToString("dd MMM yyyy")
+                        }
+                    </span>
+
+
+                    <span>
+                        🕐
+                        @if (ViewBag.StartTime != null)
+                        {
+                            @(((TimeSpan)ViewBag.StartTime)
+                                .ToString(@"hh\:mm"))
+                        }
+
+                        –
+
+                        @if (ViewBag.EndTime != null)
+                        {
+                            @(((TimeSpan)ViewBag.EndTime)
+                                .ToString(@"hh\:mm"))
+                        }
+                    </span>
+
+                </div>
+
+
+                <div class="amount-box">
+
+                    <div class="amount-label">
+                        Total Amount
+                    </div>
+
+                    <div class="amount-value">
+
+                        Rs.
+                        @Convert.ToDecimal(
+                            ViewBag.Amount ?? 0
+                        ).ToString("N2")
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT FORM -->
+
+            <div class="payment-form">
+
+                @using (Html.BeginForm(
+                    "Create",
+                    "Payment",
+                    FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+
+                    @Html.ValidationSummary(
+                        true,
+                        "",
+                        new
+                        {
+                            @class = "alert alert-danger"
+                        })
+
+
+                    <input type="hidden"
+                           name="BookingID"
+                           value="@ViewBag.BookingID" />
+
+
+                    <div class="form-title">
+                        Payment Method
+                    </div>
+
+                    <div class="form-subtitle">
+                        Select your preferred payment method.
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="PaymentMethodID">
+                            Payment Method
+                        </label>
+
+
+                        @Html.DropDownList(
+                            "PaymentMethodID",
+                            (SelectList)ViewBag.PaymentMethodID,
+                            "-- Select Payment Method --",
+                            new
+                            {
+                                @class = "form-control"
+                            })
+
+
+                        @Html.ValidationMessage(
+                            "PaymentMethodID",
+                            "",
+                            new
+                            {
+                                @class = "text-danger"
+                            })
+
+                    </div>
+
+
+                    <div class="payment-footer">
+
+                        <a href="@Url.Action(
+                            "Index",
+                            "Booking")"
+                           class="back-link">
+
+                            ← Back to Bookings
+
+                        </a>
+
+
+                        <button type="submit"
+                                class="btn btn-primary pay-button">
+
+                            Pay & Confirm Booking
+
+                        </button>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+

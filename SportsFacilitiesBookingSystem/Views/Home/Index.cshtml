@@ -1,0 +1,428 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+}
+
+<!-- =========================
+     HERO
+     ========================= -->
+
+<section class="home-hero">
+
+    <div class="home-hero-overlay"></div>
+
+    <div class="container">
+
+        <div class="home-hero-content">
+
+            <span class="home-hero-label">
+                🏆 SPORTS FACILITIES BOOKING
+            </span>
+
+            <h1>
+                PLAY MORE.
+                <span>BOOK EASILY.</span>
+            </h1>
+
+            <p>
+                Discover sports facilities, check availability,
+                choose your preferred time and book your next
+                sporting activity with ease.
+            </p>
+
+            <div class="home-hero-buttons">
+
+                @Html.ActionLink(
+                    "Explore Facilities",
+                    "Index",
+                    "Facility",
+                    null,
+                    new { @class = "home-btn home-btn-primary" })
+
+                @Html.ActionLink(
+                    "Book a Facility",
+                    "Create",
+                    "Booking",
+                    null,
+                    new { @class = "home-btn home-btn-outline" })
+
+            </div>
+
+        </div>
+
+    </div>
+   
+
+</section>
+
+<!-- =========================
+     QUICK BENEFITS
+     ========================= -->
+
+<section class="home-benefits">
+
+    <div class="container">
+
+        <div class="home-benefits-grid">
+
+            <div class="benefit-card">
+
+                <div class="benefit-icon">
+                    🏟️
+                </div>
+
+                <div>
+                    <h3>
+                        Quality Facilities
+                    </h3>
+
+                    <p>
+                        Find suitable sports venues
+                        in convenient locations.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="benefit-card">
+
+                <div class="benefit-icon">
+                    📅
+                </div>
+
+                <div>
+                    <h3>
+                        Easy Booking
+                    </h3>
+
+                    <p>
+                        Select your preferred date
+                        and available time.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="benefit-card">
+
+                <div class="benefit-icon">
+                    ⚡
+                </div>
+
+                <div>
+                    <h3>
+                        Simple & Fast
+                    </h3>
+
+                    <p>
+                        Book your facility through
+                        a straightforward process.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+
+</section>
+
+<!-- =========================
+     WELCOME
+     ========================= -->
+
+<section class="home-welcome">
+
+    <div class="container">
+
+        <div class="home-section-heading">
+
+            <span>
+                DISCOVER SPORTSHUB
+            </span>
+
+            <h2>
+                Everything You Need to Play
+            </h2>
+
+            <p>
+                SportHub brings sports facilities,
+                bookings and events together in one
+                convenient platform.
+            </p>
+
+        </div>
+
+
+        <div class="row">
+
+
+            <!-- FACILITIES -->
+
+            <div class="col-md-4">
+
+                <div class="home-feature-card">
+
+                    <div class="home-feature-icon">
+                        🏟️
+                    </div>
+
+                    <span class="feature-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Find Facilities
+                    </h3>
+
+                    <p>
+                        Browse sports facilities by
+                        facility type and location.
+                    </p>
+
+                    @Html.ActionLink(
+                        "Explore Facilities →",
+                        "Index",
+                        "Facility",
+                        null,
+                        new { @class = "home-feature-link" })
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING -->
+
+            <div class="col-md-4">
+
+                <div class="home-feature-card featured-card">
+
+                    <div class="home-feature-icon">
+                        📅
+                    </div>
+
+                    <span class="feature-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Make a Booking
+                    </h3>
+
+                    <p>
+                        Select your facility, date
+                        and preferred time slot.
+                    </p>
+
+                    @Html.ActionLink(
+                        "Book Now →",
+                        "Create",
+                        "Booking",
+                        null,
+                        new { @class = "home-feature-link" })
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENTS -->
+
+            <div class="col-md-4">
+
+                <div class="home-feature-card">
+
+                    <div class="home-feature-icon">
+                        🏆
+                    </div>
+
+                    <span class="feature-number">
+                        03
+                    </span>
+
+                    <h3>
+                        Join Sports Events
+                    </h3>
+
+                    <p>
+                        Discover upcoming tournaments,
+                        competitions and activities.
+                    </p>
+
+                    @Html.ActionLink(
+                        "View Events →",
+                        "Index",
+                        "Event",
+                        null,
+                        new { @class = "home-feature-link" })
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+
+</section>
+
+<!-- =========================
+     HOW IT WORKS
+     ========================= -->
+
+<section class="home-how">
+
+    <div class="container">
+
+        <div class="home-section-heading home-light-heading">
+
+            <span>
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                Book in 3 Simple Steps
+            </h2>
+
+            <p>
+                Getting your next sports session
+                ready takes only a few simple steps.
+            </p>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <div class="home-step">
+
+                    <div class="home-step-number">
+                        01
+                    </div>
+
+                    <div class="home-step-icon">
+                        🔍
+                    </div>
+
+                    <h3>
+                        Find
+                    </h3>
+
+                    <p>
+                        Browse available sports
+                        facilities and choose one.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="home-step">
+
+                    <div class="home-step-number">
+                        02
+                    </div>
+
+                    <div class="home-step-icon">
+                        📅
+                    </div>
+
+                    <h3>
+                        Select
+                    </h3>
+
+                    <p>
+                        Choose your preferred date
+                        and available time.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="home-step">
+
+                    <div class="home-step-number">
+                        03
+                    </div>
+
+                    <div class="home-step-icon">
+                        ⚽
+                    </div>
+
+                    <h3>
+                        Play
+                    </h3>
+
+                    <p>
+                        Confirm your booking and
+                        enjoy your sports activity.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+   
+
+</section>
+
+<!-- =========================
+     CALL TO ACTION
+     ========================= -->
+
+<section class="home-cta">
+
+   
+    <div class="container">
+
+        <div class="home-cta-box">
+
+            <div>
+
+                <span>
+                    READY TO PLAY?
+                </span>
+
+                <h2>
+                    Your Next Game Starts Here.
+                </h2>
+
+                <p>
+                    Find a facility, choose your time
+                    and make your booking today.
+                </p>
+
+            </div>
+
+            @Html.ActionLink(
+                "Start Booking →",
+                "Create",
+                "Booking",
+                null,
+                new { @class = "home-cta-button" })
+
+        </div>
+
+    </div>
+   
+
+</section>

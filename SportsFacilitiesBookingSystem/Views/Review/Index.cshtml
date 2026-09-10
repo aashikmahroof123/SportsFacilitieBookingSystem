@@ -1,0 +1,326 @@
+﻿@model IEnumerable<SportsFacilitiesBookingSystem.Models.Review>
+
+@{
+    ViewBag.Title = "Member Reviews";
+}
+
+<div class="page-container">
+
+    <div class="container">
+
+        <!-- ==========================================
+             PAGE HEADING
+             ========================================== -->
+
+        <div class="page-heading">
+
+            <span class="section-label">
+                COMMUNITY FEEDBACK
+            </span>
+
+            <h1>⭐ Member Reviews</h1>
+
+            <p>
+                Discover what our community members think about
+                our sports facilities.
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             REVIEW SEARCH
+             GUEST + MEMBER
+             ========================================== -->
+
+        <div class="review-search"
+             style="margin-bottom: 30px;">
+
+            @using (Html.BeginForm(
+                "Index",
+                "Review",
+                FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <label for="rating">
+                            Search Reviews by Rating
+                        </label>
+
+                        <select name="rating"
+                                id="rating"
+                                class="form-control">
+
+                            <option value="">
+                                All Ratings
+                            </option>
+
+                            <option value="5"
+                                    @(ViewBag.SelectedRating != null && ViewBag.SelectedRating == 5 ? "selected" : "")>
+                                ⭐⭐⭐⭐⭐ 5 Stars
+                            </option>
+
+                            <option value="4"
+                                    @(ViewBag.SelectedRating != null && ViewBag.SelectedRating == 4 ? "selected" : "")>
+                                ⭐⭐⭐⭐ 4 Stars
+                            </option>
+
+                            <option value="3"
+                                    @(ViewBag.SelectedRating != null && ViewBag.SelectedRating == 3 ? "selected" : "")>
+                                ⭐⭐⭐ 3 Stars
+                            </option>
+
+                            <option value="2"
+                                    @(ViewBag.SelectedRating != null && ViewBag.SelectedRating == 2 ? "selected" : "")>
+                                ⭐⭐ 2 Stars
+                            </option>
+
+                            <option value="1"
+                                    @(ViewBag.SelectedRating != null && ViewBag.SelectedRating == 1 ? "selected" : "")>
+                                ⭐ 1 Star
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4"
+                         style="margin-top: 25px;">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            🔍 Search Reviews
+
+                        </button>
+
+                        <a href="@Url.Action(
+                            "Index",
+                            "Review")"
+                           class="btn btn-default">
+
+                            Clear
+
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- ==========================================
+             MEMBER REVIEW BUTTON
+             ========================================== -->
+
+        @if (Session["MemberID"] != null)
+        {
+            <div style="margin-bottom: 30px;
+                        text-align: right;">
+
+                <a href="@Url.Action(
+                    "Create",
+                    "Review")"
+                   class="btn btn-primary btn-lg">
+
+                    ⭐ Write a Review
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div style="margin-bottom: 30px;
+                        text-align: right;">
+
+                <a href="@Url.Action(
+                    "Login",
+                    "Account")"
+                   class="btn btn-primary btn-lg">
+
+                    🔐 Login to Write a Review
+
+                </a>
+
+            </div>
+        }
+
+
+        <!-- ==========================================
+             REVIEWS
+             ========================================== -->
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ⭐
+                </div>
+
+                <h2>No Reviews Found</h2>
+
+                <p>
+                    There are no reviews matching the selected
+                    rating.
+                </p>
+
+                <a href="@Url.Action(
+                    "Index",
+                    "Review")"
+                   class="btn btn-default">
+
+                    View All Reviews
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="row">
+
+                @foreach (var review in Model)
+                {
+                    <div class="col-md-6">
+
+                        <div class="review-card">
+
+                            <!-- ==================================
+                                 FACILITY INFORMATION
+                                 ================================== -->
+
+                            <div class="review-card-top">
+
+                                <div class="review-facility-icon">
+                                    🏟️
+                                </div>
+
+                                <div>
+
+                                    <h3>
+
+                                        @if (review.Facility != null)
+                                        {
+                                            @review.Facility.FacilityName
+                                        }
+                                        else
+                                        {
+                                            <span>
+                                                Sports Facility
+                                            </span>
+                                        }
+
+                                    </h3>
+
+                                    @if (review.Facility != null)
+                                    {
+                                        <span class="review-location">
+
+                                            📍 @review.Facility.Location
+
+                                        </span>
+                                    }
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ==================================
+                                 RATING STARS
+                                 ================================== -->
+
+                            <div class="review-stars">
+
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (review.Rating.HasValue &&
+                                        i <= review.Rating.Value)
+                                    {
+                                        @:★
+                                    }
+                                    else
+                                    {
+                                        @:☆
+                                    }
+                                }
+
+                            </div>
+
+
+                            <!-- ==================================
+                                 RATING NUMBER
+                                 ================================== -->
+
+                            <div class="review-rating">
+
+                                @(review.Rating.HasValue
+                                    ? review.Rating.Value.ToString()
+                                    : "0") / 5
+
+                            </div>
+
+
+                            <!-- ==================================
+                                 COMMENT
+                                 ================================== -->
+
+                            <p class="review-comment">
+
+                                "@review.Comment"
+
+                            </p>
+
+
+                            <!-- ==================================
+                                 REVIEW FOOTER
+                                 ================================== -->
+
+                            <div class="review-footer">
+
+                                <span>
+
+                                    👤
+
+                                    @if (review.Member != null)
+                                    {
+                                        @review.Member.FirstName
+                                        @: @review.Member.LastName
+                                    }
+                                    else
+                                    {
+                                        @:Member
+                                    }
+
+                                </span>
+
+
+                                <span>
+
+                                    @(review.ReviewDate.HasValue
+                                        ? review.ReviewDate.Value
+                                            .ToString("dd MMM yyyy")
+                                        : "")
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,122 @@
+﻿
+@model IEnumerable<SportsFacilitiesBookingSystem.Models.Payment>
+
+@{
+    ViewBag.Title = "Payments";
+}
+
+<div class="page-container">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <span class="facility-type">
+                PAYMENT HISTORY
+            </span>
+
+            <h1>My Payments</h1>
+
+            <p>
+                View your completed booking payments.
+            </p>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    💳
+                </div>
+
+                <h2>No Payments Yet</h2>
+
+                <p>
+                    Your payment history will appear here.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="premium-table-card">
+
+                <table class="premium-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Booking</th>
+                            <th>Payment Method</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    #@item.BookingID
+                                </td>
+
+                                <td>
+                                    @(item.PaymentMethod != null
+                                    ? item.PaymentMethod.MethodName
+                                    : "Not available")
+                                </td>
+
+                                <td>
+                                    @(item.PaymentDate.HasValue
+                                    ? item.PaymentDate.Value.ToString("dd MMM yyyy")
+                                    : "")
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        Rs. @(item.Amount.HasValue
+                                        ? item.Amount.Value.ToString("N2")
+                                        : "0.00")
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="status-badge">
+                                        @item.PaymentStatus
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a href="@Url.Action(
+                                    "Details",
+                                    "Payment",
+                                    new { id = item.PaymentID })"
+                                       class="btn btn-default btn-sm">
+
+                                        View
+
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+  
+
+</div>

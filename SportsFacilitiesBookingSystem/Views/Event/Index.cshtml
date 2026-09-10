@@ -1,0 +1,351 @@
+﻿
+@model IEnumerable<SportsFacilitiesBookingSystem.Models.Event>
+
+@{
+    ViewBag.Title = "Events";
+}
+
+<style>
+
+    .events-page {
+        padding: 60px 0;
+        background: #f7f9fc;
+        min-height: 80vh;
+    }
+
+    .events-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .events-header h1 {
+        font-size: 42px;
+        font-weight: 700;
+        color: #172033;
+        margin-bottom: 10px;
+    }
+
+    .events-header p {
+        color: #6b7280;
+        font-size: 17px;
+    }
+
+    /* Search */
+
+    .event-search-card {
+        max-width: 700px;
+        margin: 0 auto 45px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    }
+
+    .event-search-card label {
+        font-weight: 600;
+        color: #172033;
+        margin-bottom: 8px;
+    }
+
+    .event-search-row {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+    }
+
+    .event-search-row select {
+        flex: 1;
+        height: 46px;
+        border-radius: 8px;
+        border: 1px solid #d8dee9;
+        padding: 0 12px;
+        font-size: 15px;
+    }
+
+    .event-search-button {
+        height: 46px;
+        padding: 0 24px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .event-search-button:hover {
+        background: #1d4ed8;
+    }
+
+    /* Event Cards */
+
+    .event-card {
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        height: 100%;
+        transition: 0.2s;
+    }
+
+    .event-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 35px rgba(0,0,0,0.10);
+    }
+
+    .event-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        background: #eef4ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin-bottom: 18px;
+    }
+
+    .event-card h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #172033;
+        margin-bottom: 12px;
+    }
+
+    .event-type {
+        display: inline-block;
+        background: #e8f5f1;
+        color: #087f5b;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .event-info {
+        color: #5f6878;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .event-info strong {
+        color: #172033;
+    }
+
+    .event-button {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: 8px;
+        text-decoration: none !important;
+        font-weight: 600;
+        background: #2563eb;
+        color: white !important;
+    }
+
+    .event-button:hover {
+        background: #1d4ed8;
+        color: white !important;
+    }
+
+    .no-events {
+        text-align: center;
+        background: white;
+        padding: 50px;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    .no-events h2 {
+        color: #172033;
+        margin-bottom: 10px;
+    }
+
+    .no-events p {
+        color: #6b7280;
+    }
+
+    @@media (max-width: 768px) {
+
+        .events-header h1 {
+            font-size: 32px;
+        }
+
+        .event-search-row {
+            display: block;
+        }
+
+        .event-search-row select {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .event-search-button {
+            width: 100%;
+        }
+    }
+
+</style>
+
+
+<div class="events-page">
+
+    <div class="container">
+
+        <!-- Page Heading -->
+
+        <div class="events-header">
+
+            <h1>Sports Events</h1>
+
+            <p>
+                Discover upcoming sports events and activities.
+            </p>
+
+        </div>
+
+
+        <!-- Event Type Search -->
+
+        <div class="event-search-card">
+
+            @using (Html.BeginForm("Index", "Event", FormMethod.Get))
+            {
+                <label>Search by Event Type</label>
+
+                <div class="event-search-row">
+
+                    @Html.DropDownList(
+                        "sportId",
+                        ViewBag.Sports as SelectList,
+                        "All Event Types",
+                        new
+                        {
+                            @class = "form-control"
+                        }
+                    )
+
+                    <button type="submit"
+                            class="event-search-button">
+                        Search
+                    </button>
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- Events -->
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="no-events">
+
+                <h2>No Events Found</h2>
+
+                <p>
+                    There are currently no events matching your search.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="row">
+
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6">
+
+                        <div class="event-card">
+
+                            <div class="event-icon">
+                                🏆
+                            </div>
+
+                            <span class="event-type">
+
+                                @if (item.Sport != null)
+                                {
+                                    @item.Sport.SportName
+                                }
+                                else
+                                {
+                                    <span>Sports Event</span>
+                                }
+
+                            </span>
+
+
+                            <h2>
+                                @item.EventName
+                            </h2>
+
+
+                            <div class="event-info">
+
+                                @if (item.EventDate.HasValue)
+                                {
+                                    <div>
+                                        <strong>Date:</strong>
+                                        @item.EventDate.Value.ToString("dd MMMM yyyy")
+                                    </div>
+                                }
+
+                                @if (item.StartTime.HasValue &&
+                                     item.EndTime.HasValue)
+                                {
+                                    <div>
+                                        <strong>Time:</strong>
+                                        @item.StartTime.Value.ToString(@"hh\:mm")
+                                        -
+                                        @item.EndTime.Value.ToString(@"hh\:mm")
+                                    </div>
+                                }
+
+                                @if (!string.IsNullOrWhiteSpace(item.Location))
+                                {
+                                    <div>
+                                        <strong>Location:</strong>
+                                        @item.Location
+                                    </div>
+                                }
+
+                                @if (item.RegistrationFee.HasValue)
+                                {
+                                    <div>
+                                        <strong>Registration Fee:</strong>
+                                        Rs.
+                                        @item.RegistrationFee.Value.ToString("N2")
+                                    </div>
+                                }
+
+                            </div>
+
+
+                            <!-- Only View Event button -->
+
+                            <a href="@Url.Action(
+                                "Details",
+                                "Event",
+                                new { id = item.EventID })"
+                               class="event-button">
+
+                                View Event
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>

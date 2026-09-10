@@ -1,0 +1,491 @@
+﻿@model SportsFacilitiesBookingSystem.Models.Booking
+
+@{
+    ViewBag.Title = "Book Your Facility";
+
+
+    bool isEventBooking =
+    ViewBag.IsEventBooking != null &&
+    (bool)ViewBag.IsEventBooking;
+
+
+}
+
+<div class="booking-page">
+
+
+    <div class="container">
+
+        <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+        <div class="booking-header">
+
+            @if (isEventBooking)
+            {
+                <span class="booking-label">
+                    SPORT EVENT REGISTRATION
+                </span>
+
+                <h1>Register for the Event</h1>
+
+                <p>
+                    Complete your booking for this sports event.
+                </p>
+            }
+            else
+            {
+                <span class="booking-label">
+                    SPORTHUB
+                </span>
+
+                <h1>Book Your Facility</h1>
+
+                <p>
+                    Select your preferred date and time
+                    to reserve this facility.
+                </p>
+            }
+
+        </div>
+
+
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+
+        <div class="booking-card">
+
+            @using (Html.BeginForm(
+                "Create",
+                "Booking",
+                FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+
+                @Html.ValidationSummary(
+                    true,
+                    "",
+                    new
+                    {
+                        @class = "alert alert-danger"
+                    })
+
+
+                <!-- =================================================
+                 EVENT INFORMATION
+                 ================================================= -->
+
+                if (isEventBooking)
+                {
+                    <div class="booking-section event-booking-section">
+
+                        <div class="event-booking-badge">
+                            🏆 EVENT BOOKING
+                        </div>
+
+                        <h2>
+                            @ViewBag.EventName
+                        </h2>
+
+                        @if (ViewBag.EventDescription != null)
+                        {
+                            <p class="event-description">
+                                @ViewBag.EventDescription
+                            </p>
+                        }
+
+                        <div class="event-booking-info">
+
+                            <div class="event-info-item">
+
+                                <span class="event-info-icon">
+                                    📅
+                                </span>
+
+                                <div>
+                                    <small>
+                                        EVENT DATE
+                                    </small>
+
+                                    <strong>
+                                        @if (ViewBag.EventDate != null)
+                                        {
+                                            @Convert.ToDateTime(
+                                                ViewBag.EventDate
+                                            ).ToString(
+                                                "dd MMMM yyyy"
+                                            )
+                                        }
+                                        else
+                                        {
+                                            @:Not available
+                                        }
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="event-info-item">
+
+                                <span class="event-info-icon">
+                                    ⏰
+                                </span>
+
+                                <div>
+                                    <small>
+                                        EVENT TIME
+                                    </small>
+
+                                    <strong>
+
+                                        @if (ViewBag.EventStartTime != null)
+                                        {
+                                            @(((TimeSpan)ViewBag.EventStartTime)
+                                            .ToString(@"hh\:mm"))
+                                        }
+
+                                        -
+
+                                        @if (ViewBag.EventEndTime != null)
+                                        {
+                                            @(((TimeSpan)ViewBag.EventEndTime)
+                                            .ToString(@"hh\:mm"))
+                                        }
+
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="event-info-item">
+
+                                <span class="event-info-icon">
+                                    💰
+                                </span>
+
+                                <div>
+                                    <small>
+                                        REGISTRATION FEE
+                                    </small>
+
+                                    <strong>
+                                        Rs.
+                                        @Convert.ToDecimal(
+                                            ViewBag.EventRegistrationFee
+                                        ).ToString("N2")
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Hidden event ID -->
+
+                        <input type="hidden"
+                               name="eventId"
+                               value="@ViewBag.EventID" />
+
+                        <!-- Hidden facility ID -->
+
+                        <input type="hidden"
+                               name="FacilityID"
+                               value="@ViewBag.FacilityID" />
+
+                    </div>
+                }
+                else
+                {
+                    <!-- =================================================
+                     NORMAL FACILITY INFORMATION
+                     ================================================= -->
+
+                    <div class="booking-section">
+
+                        <h3>
+                            Facility Information
+                        </h3>
+
+                        @Html.DropDownList(
+                            "FacilityID",
+                            null,
+                            "-- Select Facility --",
+                            new
+                            {
+                                @class = "form-control",
+                                required = "required"
+                            })
+
+                        @Html.ValidationMessage(
+                            "FacilityID",
+                            "",
+                            new
+                            {
+                                @class = "text-danger"
+                            })
+
+                    </div>
+                }
+
+
+                <!-- =====================================================
+                 DATE AND TIME
+                 ===================================================== -->
+
+                <div class="booking-section">
+
+                    <h3>
+                        @(isEventBooking
+                        ? "Event Booking Details"
+                        : "Choose Date & Time")
+                    </h3>
+
+
+                    <div class="row">
+
+                        <!-- DATE -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    model =>
+                                        model.BookingDate,
+                                    "Booking Date")
+
+                                @if (isEventBooking &&
+                                    ViewBag.EventDate != null)
+                                {
+                                    <input type="date"
+                                           class="form-control"
+                                           name="BookingDate"
+                                           value="@Convert.ToDateTime(
+                                           ViewBag.EventDate
+                                       ).ToString("yyyy-MM-dd")"
+                                           readonly="readonly" />
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(
+                                        model =>
+                                            model.BookingDate,
+                                        "{0:yyyy-MM-dd}",
+                                        new
+                                        {
+                                            @class =
+                                                "form-control",
+                                            type = "date",
+                                            min =
+                                                DateTime.Today
+                                                    .ToString(
+                                                        "yyyy-MM-dd"),
+                                            required =
+                                                "required"
+                                        })
+                                }
+
+                                @Html.ValidationMessageFor(
+                                    model =>
+                                        model.BookingDate,
+                                    "",
+                                    new
+                                    {
+                                        @class =
+                                            "text-danger"
+                                    })
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- START TIME -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    model =>
+                                        model.StartTime,
+                                    "Start Time")
+
+                                @if (isEventBooking &&
+                                    ViewBag.EventStartTime != null)
+                                {
+                                    <input type="time"
+                                           class="form-control"
+                                           name="StartTime"
+                                           value="@(((TimeSpan)
+                                           ViewBag.EventStartTime)
+                                           .ToString(@"hh\:mm"))"
+                                           readonly="readonly" />
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(
+                                        model =>
+                                            model.StartTime,
+                                        new
+                                        {
+                                            @class =
+                                                "form-control",
+                                            type = "time",
+                                            required =
+                                                "required"
+                                        })
+                                }
+
+                                @Html.ValidationMessageFor(
+                                    model =>
+                                        model.StartTime,
+                                    "",
+                                    new
+                                    {
+                                        @class =
+                                            "text-danger"
+                                    })
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- END TIME -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    model =>
+                                        model.EndTime,
+                                    "End Time")
+
+                                @if (isEventBooking &&
+                                    ViewBag.EventEndTime != null)
+                                {
+                                    <input type="time"
+                                           class="form-control"
+                                           name="EndTime"
+                                           value="@(((TimeSpan)
+                                           ViewBag.EventEndTime)
+                                           .ToString(@"hh\:mm"))"
+                                           readonly="readonly" />
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(
+                                        model =>
+                                            model.EndTime,
+                                        new
+                                        {
+                                            @class =
+                                                "form-control",
+                                            type = "time",
+                                            required =
+                                                "required"
+                                        })
+                                }
+
+                                @Html.ValidationMessageFor(
+                                    model =>
+                                        model.EndTime,
+                                    "",
+                                    new
+                                    {
+                                        @class =
+                                            "text-danger"
+                                    })
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================================
+                 EVENT PRICE
+                 ===================================================== -->
+
+                if (isEventBooking)
+                {
+                    <div class="event-price-card">
+
+                        <div>
+                            <span>
+                                Event Registration Fee
+                            </span>
+
+                            <small>
+                                One-time registration
+                            </small>
+                        </div>
+
+                        <strong>
+                            Rs.
+                            @Convert.ToDecimal(
+                                ViewBag.EventRegistrationFee
+                            ).ToString("N2")
+                        </strong>
+
+                    </div>
+                }
+
+
+                <!-- =====================================================
+                 ACTIONS
+                 ===================================================== -->
+
+                <div class="booking-actions">
+
+                    <a href="@Url.Action(
+                    "Index",
+                    "Event")"
+                       class="btn btn-default">
+
+                        ← Back to Events
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg">
+
+                        @(isEventBooking
+                        ? "Continue to Payment →"
+                        : "Continue to Payment →")
+
+                    </button>
+
+                </div>
+
+            }
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+}

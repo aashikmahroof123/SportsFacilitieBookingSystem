@@ -1,0 +1,60 @@
+﻿@model IEnumerable<SportsFacilitiesBookingSystem.Models.PaymentMethod>
+
+@{
+    ViewBag.Title = "Payment Methods";
+}
+
+<div class="page-container">
+
+ 
+    <div class="container">
+
+        <div class="page-heading">
+
+            <span class="facility-type">
+                SECURE PAYMENTS
+            </span>
+
+            <h1>Payment Methods</h1>
+
+            <p>
+                Choose from our available payment options.
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            @foreach (var item in Model.Where(x => x.Status == "Active"))
+            {
+                <div class="col-md-4">
+
+                    <div class="event-card">
+
+                        <div class="auth-icon">
+                            💳
+                        </div>
+
+                        <h2>
+                            @item.MethodName
+                        </h2>
+
+                        <p>
+                            @item.Description
+                        </p>
+
+                        <span class="status-badge">
+                            Available
+                        </span>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+   
+
+</div>

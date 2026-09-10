@@ -1,0 +1,131 @@
+﻿
+@model IEnumerable<SportsFacilitiesBookingSystem.Models.Facility>
+
+@{
+    ViewBag.Title = "Sports Facilities";
+}
+
+<div class="facility-page">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <h1>Sports Facilities</h1>
+
+            <p>
+                Discover quality sports facilities and book the perfect
+                space for your next game, training session or event.
+            </p>
+
+            <br />
+
+            <a href="@Url.Action("Search", "Facility")"
+               class="btn btn-primary btn-lg">
+                🔍 Find Available Facilities
+            </a>
+
+        </div>
+
+        <div class="row">
+
+            @foreach (var facility in Model)
+            {
+                <div class="col-md-4">
+
+                    <div class="facility-card">
+
+                        <div class="facility-image">
+                            ⚽️
+                        </div>
+
+                        <div class="facility-content">
+
+                            <span class="facility-type">
+                                @facility.FacilityType
+                            </span>
+
+                            <h3>
+                                @facility.FacilityName
+                            </h3>
+
+                            <p>
+                                📍 @facility.Location
+                            </p>
+
+                            @if (!string.IsNullOrEmpty(facility.Description))
+                            {
+                                <p>
+                                    @facility.Description
+                                </p>
+                            }
+
+                            <div class="facility-price">
+
+                                @if (facility.PricePerHour.HasValue)
+                                {
+                                    <strong>
+                                        Rs. @facility.PricePerHour.Value.ToString("N2")
+                                    </strong>
+
+                                    <span> / hour</span>
+                                }
+                                else
+                                {
+                                    <span>Price available on request</span>
+                                }
+
+                            </div>
+
+                            <div class="facility-actions">
+
+                                <a href="@Url.Action(
+                                    "Details",
+                                    "Facility",
+                                    new { id = facility.FacilityID })"
+                                   class="btn btn-default">
+
+                                    View Details
+
+                                </a>
+
+                                @if (Session["MemberID"] != null)
+                                {
+                                    <a href="@Url.Action(
+                                        "Create",
+                                        "Booking",
+                                        new { facilityId = facility.FacilityID })"
+                                       class="btn btn-primary">
+
+                                        Book Now
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action(
+                                        "Login",
+                                        "Account")"
+                                       class="btn btn-primary">
+
+                                        Login to Book
+
+                                    </a>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+

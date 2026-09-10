@@ -1,0 +1,246 @@
+﻿@model SportsFacilitiesBookingSystem.Models.Booking
+
+@{ ViewBag.Title = "Booking Details"; }
+
+<div class="booking-details-page">
+
+    <div class="page-heading">
+
+        <span class="section-label">
+            BOOKING INFORMATION
+        </span>
+
+        <h1>Booking Details</h1>
+
+        <p>
+            Review your sports facility booking information.
+        </p>
+
+    </div>
+
+    <div class="booking-details-card">
+
+        <div class="booking-details-header">
+
+            <div>
+                <span class="booking-reference">
+                    BOOKING #@Model.BookingID
+                </span>
+
+                <h2>
+                    @if (Model.Facility != null)
+                    {
+        @Model.Facility.FacilityName }
+                    else
+                    {
+        <span>Sports Facility</span>}
+                </h2>
+            </div>
+
+            <div>
+
+                @if (Model.BookingStatus == "Confirmed")
+                {
+    <span class="status-badge status-confirmed">
+        Confirmed
+    </span> }
+                else if (Model.BookingStatus == "Pending")
+                {
+    <span class="status-badge status-pending">
+        Pending
+    </span> }
+                else if (Model.BookingStatus == "Cancelled")
+                {
+    <span class="status-badge status-cancelled">
+        Cancelled
+    </span> }
+                else
+                {
+    <span class="status-badge">
+        @Model.BookingStatus
+    </span>            }
+
+            </div>
+
+        </div>
+
+        <div class="booking-info-grid">
+
+            <div class="booking-info-item">
+
+                <span class="info-label">
+                    FACILITY
+                </span>
+
+                <strong>
+                    @if (Model.Facility != null)
+                    {
+        @Model.Facility.FacilityName }
+                    else
+                    {
+        <span>Not available</span>}
+                </strong>
+
+            </div>
+
+            <div class="booking-info-item">
+
+                <span class="info-label">
+                    MEMBER
+                </span>
+
+                <strong>
+
+                    @if (Model.Member != null)
+                    {
+        @Model.Member.FirstName if (!string.IsNullOrEmpty(Model.Member.LastName))
+                        {
+        @: @Model.Member.LastName
+    }
+}
+else
+{
+<span>Not available</span>}
+
+                </strong>
+
+            </div>
+
+            <div class="booking-info-item">
+
+                <span class="info-label">
+                    BOOKING DATE
+                </span>
+
+                <strong>
+
+                    @if (Model.BookingDate.HasValue)
+                    {
+        @Model.BookingDate.Value.ToString("dd MMMM yyyy") }
+                    else
+                    {
+        <span>Not selected</span>}
+
+                </strong>
+
+            </div>
+
+            <div class="booking-info-item">
+
+                <span class="info-label">
+                    START TIME
+                </span>
+
+                <strong>
+
+                    @if (Model.StartTime.HasValue)
+                    {
+        @Model.StartTime.Value.ToString(@"hh\:mm") }
+                    else
+                    {
+        <span>Not selected</span>}
+
+                </strong>
+
+            </div>
+
+            <div class="booking-info-item">
+
+                <span class="info-label">
+                    END TIME
+                </span>
+
+                <strong>
+
+                    @if (Model.EndTime.HasValue)
+                    {
+        @Model.EndTime.Value.ToString(@"hh\:mm") }
+                    else
+                    {
+        <span>Not selected</span>}
+
+                </strong>
+
+            </div>
+
+            <div class="booking-info-item">
+
+                <span class="info-label">
+                    FACILITY TYPE
+                </span>
+
+                <strong>
+
+                    @if (Model.Facility != null)
+                    {
+        @Model.Facility.FacilityType }
+                    else
+                    {
+        <span>Not available</span>}
+
+                </strong>
+
+            </div>
+
+            <div class="booking-info-item">
+
+                <span class="info-label">
+                    LOCATION
+                </span>
+
+                <strong>
+
+                    @if (Model.Facility != null)
+                    {
+        @Model.Facility.Location }
+                    else
+                    {
+        <span>Not available</span>}
+
+                </strong>
+
+            </div>
+
+            <div class="booking-info-item amount-item">
+
+                <span class="info-label">
+                    TOTAL AMOUNT
+                </span>
+
+                <strong class="booking-amount">
+
+                    Rs.
+
+                    @if (Model.TotalAmount.HasValue)
+                    {
+        @Model.TotalAmount.Value.ToString("N2") }
+                    else
+                    {
+        @:0.00
+    }
+
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="booking-actions">
+
+            @if (Model.BookingStatus != "Cancelled")
+            {
+<a href="@Url.Action("Edit", "Booking", new { id = Model.BookingID })"
+   class="btn btn-primary">
+    Edit Booking
+</a>}
+
+            <a href="@Url.Action("Index", "Booking")"
+               class="btn btn-default">
+                Back to My Bookings
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,92 @@
+﻿
+@model SportsFacilitiesBookingSystem.Models.Inquiry
+
+@{
+    ViewBag.Title = "Inquiry Details";
+}
+
+<div class="page-container">
+
+    <div class="container">
+
+        <div class="inquiry-card">
+
+            <span class="facility-label">
+                CUSTOMER INQUIRY
+            </span>
+
+            <h2>
+                @Model.Subject
+            </h2>
+
+            <div class="inquiry-info">
+
+                <span class="inquiry-label">
+                    Name
+                </span>
+
+                <span class="inquiry-value">
+                    @Model.Name
+                </span>
+
+            </div>
+
+            <div class="inquiry-info">
+
+                <span class="inquiry-label">
+                    Email
+                </span>
+
+                <span class="inquiry-value">
+                    @Model.Email
+                </span>
+
+            </div>
+
+            <div class="inquiry-info">
+
+                <span class="inquiry-label">
+                    Date
+                </span>
+
+                <span class="inquiry-value">
+                    @Model.InquiryDate
+                </span>
+
+            </div>
+
+            <div class="inquiry-info">
+
+                <span class="inquiry-label">
+                    Status
+                </span>
+
+                <span class="inquiry-value">
+                    @Model.Status
+                </span>
+
+            </div>
+
+            <hr />
+
+            <h4>Message</h4>
+
+            <p>
+                @Model.Message
+            </p>
+
+            <br />
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-default">
+
+                ← Back to Inquiries
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+

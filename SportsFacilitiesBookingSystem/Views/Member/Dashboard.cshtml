@@ -1,0 +1,104 @@
+﻿@{
+    ViewBag.Title = "Member Dashboard";
+}
+
+<div class="dashboard-container">
+
+    
+    <div class="dashboard-header">
+        <div>
+            <h1>Welcome, @ViewBag.MemberName</h1>
+            <p>Manage your community sports activities.</p>
+        </div>
+
+        <a href="@Url.Action("Index", "Facility")"
+           class="btn btn-primary">
+            Find a Facility
+        </a>
+    </div>
+
+    <div class="row dashboard-cards">
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="card-icon">
+                    📅
+                </div>
+
+                <h3>@ViewBag.BookingCount</h3>
+
+                <p>My Bookings</p>
+
+                <a href="@Url.Action("MyBookings", "Booking")">
+                    View Bookings →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="card-icon">
+                    ⭐
+                </div>
+
+                <h3>@ViewBag.ReviewCount</h3>
+
+                <p>My Reviews</p>
+
+                <a href="@Url.Action("MyReviews", "Review")">
+                    View Reviews →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="card-icon">
+                    💳
+                </div>
+
+                <h3>@ViewBag.PaymentCount</h3>
+
+                <p>My Payments</p>
+
+                <a href="@Url.Action("MyPayments", "Payment")">
+                    View Payments →
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-section">
+
+        <h2>Quick Actions</h2>
+
+        <div class="quick-actions">
+
+            <a href="@Url.Action("Index", "Facility")"
+               class="quick-action">
+                <span>🏟️</span>
+                <strong>Search Facilities</strong>
+                <small>Find a suitable sports venue</small>
+            </a>
+
+            <a href="@Url.Action("Index", "Event")"
+               class="quick-action">
+                <span>🎉</span>
+                <strong>Community Events</strong>
+                <small>Discover upcoming events</small>
+            </a>
+
+            <a href="@Url.Action("Index", "Review")"
+               class="quick-action">
+                <span>⭐</span>
+                <strong>Reviews</strong>
+                <small>Share your experience</small>
+            </a>
+
+        </div>
+
+    </div>
+    
+
+</div>

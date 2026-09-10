@@ -1,0 +1,88 @@
+﻿@model IEnumerable<SportsFacilitiesBookingSystem.Models.Sport>
+
+@{
+    ViewBag.Title = "Sports";
+}
+
+<div class="page-container">
+
+    
+    <div class="page-heading">
+
+        <span class="facility-type">
+            SPORTS HUB
+        </span>
+
+        <h1>Explore Sports</h1>
+
+        <p>
+            Discover the sports available at our facilities.
+        </p>
+
+    </div>
+
+    <div class="container">
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🏆
+                </div>
+
+                <h2>No Sports Available</h2>
+
+                <p>
+                    Sports information will appear here.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="row">
+
+                @foreach (var sport in Model)
+                {
+                    <div class="col-md-4">
+
+                        <div class="event-card text-center">
+
+                            <div class="auth-icon">
+                                🏆
+                            </div>
+
+                            <h2>
+                                @sport.SportName
+                            </h2>
+
+                            <p>
+                                Enjoy @sport.SportName
+                                at our sports facilities.
+                            </p>
+
+                            <a href="@Url.Action(
+                            "Details",
+                            "Sport",
+                            new { id = sport.SportID })"
+                               class="btn btn-primary">
+
+                                View Sport →
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+    
+
+</div>
+
+

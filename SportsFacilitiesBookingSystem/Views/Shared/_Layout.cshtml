@@ -1,0 +1,405 @@
+﻿
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewBag.Title - SportHub</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <link href="~/Content/SportsBooking.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- 
+         NAVIGATION BAR
+          -->
+
+    <nav class="sport-navbar">
+
+        <div class="container sport-nav-container">
+
+            <!-- BRAND -->
+
+            <a href="@Url.Action("Index", "Home")" class="sport-brand">
+
+                <span class="sport-brand-icon">
+                    🏆
+                </span>
+
+                <span class="sport-brand-text">
+                    <strong>Sport<span>Hub</span></strong>
+                    <small>Sports Facilities</small>
+                </span>
+
+            </a>
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <div class="sport-nav-links">
+
+                <a href="@Url.Action("Index", "Home")"
+                   class="sport-nav-link">
+
+                    <span></span>
+                    Home
+
+                </a>
+
+
+                <a href="@Url.Action("Index", "Facility")"
+                   class="sport-nav-link">
+
+                    <span></span>
+                    Facilities
+
+                </a>
+
+
+                <a href="@Url.Action("Index", "Event")"
+                   class="sport-nav-link">
+
+                    <span></span>
+                    Events
+
+                </a>
+
+
+                <a href="@Url.Action("Index", "Sport")"
+                   class="sport-nav-link">
+
+                    <span></span>
+                    Sports
+
+                </a>
+
+
+                <a href="@Url.Action("Index", "Review")"
+                   class="sport-nav-link">
+
+                    <span></span>
+                    Reviews
+
+                </a>
+
+
+                <a href="@Url.Action("Create", "Inquiry")"
+                   class="sport-nav-link">
+
+                    <span></span>
+                    Contact
+
+                </a>
+
+            </div>
+
+
+            <!-- ACCOUNT -->
+
+            <div class="sport-account-links">
+
+                @if (Session["MemberID"] == null)
+                {
+                    <!-- GUEST -->
+
+                    <a href="@Url.Action("Login", "Account")"
+                       class="sport-login-link">
+
+                        Login
+
+                    </a>
+
+
+                    <a href="@Url.Action("Register", "Account")"
+                       class="sport-join-button">
+
+                        Join Now
+
+                    </a>
+                }
+                else
+                {
+                    <!-- LOGGED-IN MEMBER -->
+
+                    <a href="@Url.Action("Index", "Booking")"
+                       class="sport-nav-link">
+
+                        <span></span>
+                        My Bookings
+
+                    </a>
+
+
+                    <a href="@Url.Action("Logout", "Account")"
+                       class="sport-logout-link">
+
+                        Logout
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         SUCCESS MESSAGE
+         ========================= -->
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="sport-alert sport-alert-success">
+
+            <div class="container">
+
+                <span class="sport-alert-icon">
+                    ✓
+                </span>
+
+                <span>
+                    @TempData["Success"]
+                </span>
+
+            </div>
+
+        </div>
+    }
+
+
+    <!-- =========================
+         GENERAL MESSAGE
+         ========================= -->
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="sport-alert sport-alert-success">
+
+            <div class="container">
+
+                <span class="sport-alert-icon">
+                    ✓
+                </span>
+
+                <span>
+                    @TempData["Message"]
+                </span>
+
+            </div>
+
+        </div>
+    }
+
+
+    <!-- =========================
+         ERROR MESSAGE
+         ========================= -->
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="sport-alert sport-alert-error">
+
+            <div class="container">
+
+                <span class="sport-alert-icon">
+                    !
+                </span>
+
+                <span>
+                    @TempData["Error"]
+                </span>
+
+            </div>
+
+        </div>
+    }
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <main>
+
+        @RenderBody()
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer class="sport-footer">
+
+        <div class="container">
+
+            <div class="row">
+
+                <!-- ABOUT -->
+
+                <div class="col-md-5">
+
+                    <div class="footer-brand">
+
+                        <span class="footer-brand-icon">
+                            🏆
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Sport<span>Hub</span>
+                            </strong>
+
+                            <small>
+                                Sports Facilities Booking
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="footer-description">
+
+                        SportHub makes it simple to discover,
+                        book and enjoy quality sports facilities.
+
+                    </p>
+
+                </div>
+
+
+                <!-- EXPLORE -->
+
+                <div class="col-md-2">
+
+                    <h4>
+                        Explore
+                    </h4>
+
+
+                    <a href="@Url.Action("Index", "Facility")">
+                        Facilities
+                    </a>
+
+
+                    <a href="@Url.Action("Index", "Event")">
+                        Events
+                    </a>
+
+
+                    <a href="@Url.Action("Index", "Sport")">
+                        Sports
+                    </a>
+
+                </div>
+
+
+                <!-- MEMBERS -->
+
+                <div class="col-md-2">
+
+                    <h4>
+                        Members
+                    </h4>
+
+
+                    @if (Session["MemberID"] == null)
+                    {
+                        <a href="@Url.Action("Login", "Account")">
+                            Login
+                        </a>
+
+
+                        <a href="@Url.Action("Register", "Account")">
+                            Register
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Index", "Booking")">
+                            My Bookings
+                        </a>
+
+
+                        <a href="@Url.Action("Index", "Review")">
+                            Reviews
+                        </a>
+                    }
+
+                </div>
+
+
+                <!-- SUPPORT -->
+
+                <div class="col-md-3">
+
+                    <h4>
+                        Support
+                    </h4>
+
+
+                    <a href="@Url.Action("Create", "Inquiry")">
+                        Contact Us
+                    </a>
+
+
+                    <a href="@Url.Action("Index", "Review")">
+                        Customer Reviews
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-divider"></div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+
+                    © @DateTime.Now.Year SportHub.
+                    All rights reserved.
+
+                </p>
+
+
+                <p>
+
+                    Play. Book. Enjoy.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         SCRIPTS
+         ========================= -->
+
+    @Scripts.Render("~/bundles/jquery")
+
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+
+

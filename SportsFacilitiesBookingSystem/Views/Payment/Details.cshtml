@@ -1,0 +1,107 @@
+﻿@model SportsFacilitiesBookingSystem.Models.Payment
+
+@{
+    ViewBag.Title = "Payment Details";
+}
+
+<div class="page-container">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <span class="facility-type">
+                PAYMENT
+            </span>
+
+            <h1>Payment Details</h1>
+
+            <p>
+                Your payment information
+            </p>
+
+        </div>
+
+        <div class="form-card">
+
+            <div class="detail-row">
+
+                <strong>Payment ID</strong>
+
+                <span>
+                    #@Model.PaymentID
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+
+                <strong>Booking ID</strong>
+
+                <span>
+                    #@Model.BookingID
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+
+                <strong>Payment Method</strong>
+
+                <span>
+                    @(Model.PaymentMethod != null
+                    ? Model.PaymentMethod.MethodName
+                    : "Not available")
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+
+                <strong>Payment Date</strong>
+
+                <span>
+                    @(Model.PaymentDate.HasValue
+                    ? Model.PaymentDate.Value.ToString("dd MMMM yyyy, hh:mm tt")
+                    : "Not available")
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+
+                <strong>Amount</strong>
+
+                <span>
+                    Rs. @(Model.Amount.HasValue
+                    ? Model.Amount.Value.ToString("N2")
+                    : "0.00")
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+
+                <strong>Status</strong>
+
+                <span class="status-badge">
+                    @Model.PaymentStatus
+                </span>
+
+            </div>
+
+            <br />
+
+            <a href="@Url.Action("Index", "Payment")"
+               class="btn btn-default">
+
+                ← Back to Payments
+
+            </a>
+
+        </div>
+
+    </div>
+    
+
+</div>

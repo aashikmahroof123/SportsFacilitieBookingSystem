@@ -1,0 +1,51 @@
+﻿@model SportsFacilitiesBookingSystem.Models.Sport
+
+@{
+    ViewBag.Title = "Sport Details";
+}
+
+<div class="page-container">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <span class="facility-type">
+                SPORT
+            </span>
+
+            <h1>@Model.SportName</h1>
+
+            <p>
+                Sport information
+            </p>
+
+        </div>
+
+        <div class="form-card text-center">
+
+            <div class="auth-icon">
+                🏆
+            </div>
+
+            <h2>
+                @Model.SportName
+            </h2>
+
+            <p>
+                This sport is available through Sports Hub facilities.
+            </p>
+
+            <br />
+
+            <a href="@Url.Action("Index", "Sport")"
+               class="btn btn-default">
+                ← Back to Sports
+            </a>
+
+        </div>
+
+    </div>
+
+
+</div>

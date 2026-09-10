@@ -1,0 +1,156 @@
+﻿@model IEnumerable<SportsFacilitiesBookingSystem.Models.Facility>
+
+@{
+    ViewBag.Title = "Available Facilities";
+}
+
+<div class="facility-page">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <h1>Available Facilities</h1>
+
+            <p>
+                We found these facilities matching your search criteria.
+            </p>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🔍
+                </div>
+
+                <h2>No Facilities Available</h2>
+
+                <p>
+                    No facilities matched your selected search criteria
+                    or the facility is already booked for the selected time.
+                </p>
+
+                <a href="@Url.Action("Search", "Facility")"
+                   class="btn btn-primary">
+
+                    Search Again
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="row">
+
+                @foreach (var facility in Model)
+                {
+                    <div class="col-md-4">
+
+                        <div class="facility-card">
+
+                            <div class="facility-image">
+                                ⚽
+                            </div>
+
+                            <div class="facility-content">
+
+                                <span class="facility-type">
+                                    @facility.FacilityType
+                                </span>
+
+                                <h3>
+                                    @facility.FacilityName
+                                </h3>
+
+                                <p>
+                                    📍 @facility.Location
+                                </p>
+
+                                @if (facility.Capacity.HasValue)
+                                {
+                                    <p>
+                                        👥 Capacity:
+                                        @facility.Capacity
+                                    </p>
+                                }
+
+                                @if (facility.PricePerHour.HasValue)
+                                {
+                                    <div class="facility-price">
+
+                                        <strong>
+                                            Rs.
+                                            @facility.PricePerHour.Value.ToString("N2")
+                                        </strong>
+
+                                        <span>/ hour</span>
+
+                                    </div>
+                                }
+
+                                @if (facility.OpeningTime.HasValue &&
+                                     facility.ClosingTime.HasValue)
+                                {
+                                    <p>
+                                        🕐
+                                        @facility.OpeningTime.Value.ToString(@"hh\:mm")
+                                        -
+                                        @facility.ClosingTime.Value.ToString(@"hh\:mm")
+                                    </p>
+                                }
+
+                                <div class="facility-actions">
+
+                                    <a href="@Url.Action(
+                                        "Details",
+                                        "Facility",
+                                        new { id = facility.FacilityID })"
+                                       class="btn btn-default">
+
+                                        View Details
+
+                                    </a>
+
+                                    @if (Session["MemberID"] != null)
+                                    {
+                                        <a href="@Url.Action(
+                                            "Create",
+                                            "Booking",
+                                            new { facilityId = facility.FacilityID })"
+                                           class="btn btn-primary">
+
+                                            Book Now
+
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="@Url.Action(
+                                            "Login",
+                                            "Account")"
+                                           class="btn btn-primary">
+
+                                            Login to Book
+
+                                        </a>
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>
